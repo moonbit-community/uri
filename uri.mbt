@@ -51,13 +51,14 @@
 /// - path: hierarchical path to resource
 /// - query: additional parameters
 /// - fragment: reference to a secondary resource
+#derive(ToJson)
 pub struct Uri {
   scheme : String?
   authority : Authority?
   path : String
   query : String?
   fragment : String?
-} derive(ToJson)
+}
 
 ///|
 /// Keep `uri.to_json()` available in dot form for existing users of this
@@ -67,11 +68,12 @@ pub extend Uri with ToJson::{to_json}
 ///|
 /// Authority component of a URI
 /// Contains optional user info, required host, and optional port
+#derive(ToJson)
 pub struct Authority {
   userinfo : String?
   host : String
   port : Int32?
-} derive(ToJson)
+}
 
 ///|
 /// Keep `authority.to_json()` available in dot form for existing users.
@@ -79,6 +81,7 @@ pub extend Authority with ToJson::{to_json}
 
 ///|
 /// Result type for URI parsing operations
+#derive(ToJson)
 pub suberror UriError {
   InvalidScheme(String)
   InvalidAuthority(String)
@@ -87,7 +90,7 @@ pub suberror UriError {
   InvalidFragment(String)
   InvalidPort(String)
   EmptyUri
-} derive(ToJson)
+}
 
 ///|
 /// Keep `err.to_json()` available in dot form for existing users.

@@ -1,6 +1,10 @@
 // Generated using `moon info`, DON'T EDIT IT
 package "bobzhang/uri"
 
+import {
+  "moonbitlang/core/json",
+}
+
 // Values
 pub fn empty() -> Uri
 
@@ -9,6 +13,7 @@ pub fn parse(String) -> Uri raise UriError
 pub fn resolve(Uri, Uri) -> Uri raise UriError
 
 // Errors
+#derive(@json.ToJson)
 pub suberror UriError {
   InvalidScheme(String)
   InvalidAuthority(String)
@@ -17,27 +22,29 @@ pub suberror UriError {
   InvalidFragment(String)
   InvalidPort(String)
   EmptyUri
-} derive(ToJson)
-pub fn UriError::to_json(Self) -> Json
+}
+pub fn UriError::to_json(Self) -> @json.Json
 
 // Types and methods
+#derive(@json.ToJson)
 pub struct Authority {
   userinfo : String?
   host : String
-  port : Int?
-} derive(ToJson)
-pub fn Authority::to_json(Self) -> Json
+  port : Int32?
+}
+pub fn Authority::to_json(Self) -> @json.Json
 
+#derive(@json.ToJson)
 pub struct Uri {
   scheme : String?
   authority : Authority?
   path : String
   query : String?
   fragment : String?
-} derive(ToJson)
+}
 pub fn Uri::build_query(Array[(String, String)]) -> String
 pub fn Uri::decode(String) -> String
-pub fn Uri::effective_port(Self) -> Int?
+pub fn Uri::effective_port(Self) -> Int32?
 pub fn Uri::encode(String) -> String
 pub fn Uri::fragment(Self) -> String?
 pub fn Uri::get_query_param(Self, String) -> String?
@@ -49,18 +56,18 @@ pub fn Uri::output(Self, &Logger) -> Unit
 pub fn Uri::parse_query(String) -> Array[(String, String)]
 pub fn Uri::path(Self) -> String
 pub fn Uri::path_segments(Self) -> Array[String]
-pub fn Uri::port(Self) -> Int?
+pub fn Uri::port(Self) -> Int32?
 pub fn Uri::query(Self) -> String?
 pub fn Uri::remove_query_param(Self, String) -> Self
 pub fn Uri::scheme(Self) -> String?
-pub fn Uri::to_json(Self) -> Json
+pub fn Uri::to_json(Self) -> @json.Json
 pub fn Uri::to_string(Self) -> String
 pub fn Uri::userinfo_components(Self) -> (String, String?)?
 pub fn Uri::with_fragment(Self, String?) -> Self
 pub fn Uri::with_host(Self, String?) -> Self
 pub fn Uri::with_path(Self, String) -> Self
 pub fn Uri::with_path_segments(Self, Array[String]) -> Self
-pub fn Uri::with_port(Self, Int?) -> Self
+pub fn Uri::with_port(Self, Int32?) -> Self
 pub fn Uri::with_query(Self, String?) -> Self
 pub fn Uri::with_query_param(Self, String, String) -> Self
 pub fn Uri::with_scheme(Self, String?) -> Self
